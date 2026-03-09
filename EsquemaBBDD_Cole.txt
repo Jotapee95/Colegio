@@ -1,0 +1,31 @@
+ESQUEMA DE BASE DE DATOS 'colegio'
+
+TABLAS Y CAMPOS:
+1. alumnos
+   - id (INT, PK, Auto Incremental)
+   - nombre (VARCHAR)
+   - email (VARCHAR)
+   - borrado (TINYINT, Default 0) -> Para borrado lógico
+
+2. profesores
+   - id (INT, PK, Auto Incremental)
+   - nombre (VARCHAR)
+   - especialidad (VARCHAR)
+   - borrado (TINYINT, Default 0)
+
+3. aulas
+   - id (INT, PK, Auto Incremental)
+   - numero (VARCHAR)
+   - capacidad (INT)
+   - edificio (VARCHAR)
+   - borrado (TINYINT, Default 0)
+
+4. asignaturas
+   - id (INT, PK, Auto Incremental)
+   - nombre (VARCHAR)
+   - id_profesor (INT, FK -> profesores.id)
+   - borrado (TINYINT, Default 0)
+
+RELACIONES:
+- 1 Profesor puede impartir Varias (N) Asignaturas.
+- La tabla 'asignaturas' tiene una clave foránea (id_profesor) que la vincula con la tabla 'profesores'.

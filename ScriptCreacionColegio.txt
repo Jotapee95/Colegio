@@ -1,0 +1,70 @@
+CREATE DATABASE IF NOT EXISTS colegio;
+USE colegio;
+
+CREATE TABLE profesores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    dni VARCHAR(15) UNIQUE,
+    especialidad VARCHAR(100),
+    borrado TINYINT(1) DEFAULT 0
+);
+
+CREATE TABLE aulas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    numero VARCHAR(10),
+    capacidad INT,
+    edificio VARCHAR(50),
+    borrado TINYINT(1) DEFAULT 0
+);
+
+CREATE TABLE alumnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    dni VARCHAR(15) UNIQUE,
+    email VARCHAR(100),
+    borrado TINYINT(1) DEFAULT 0
+);
+
+CREATE TABLE asignaturas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    id_profesor INT,
+    borrado TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (id_profesor) REFERENCES profesores(id)
+);
+
+CREATE TABLE clases (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_asignatura INT,
+    id_alumno INT,
+    id_aula INT,
+    dia_semana ENUM('Lunes','Martes','Miercoles','Jueves','Viernes'),
+    hora INT, -- De 8 a 14
+    FOREIGN KEY (id_asignatura) REFERENCES asignaturas(id),
+    FOREIGN KEY (id_alumno) REFERENCES alumnos(id),
+    FOREIGN KEY (id_aula) REFERENCES aulas(id)
+);
+
+-- INSERTAR 10 PROFESORES
+INSERT INTO profesores (nombre, dni, especialidad) VALUES 
+('Carlos Ruiz', '111X', 'Matemáticas'), ('Marta Gil', '222X', 'Lengua'), ('Jorge Bo', '333X', 'Física'), 
+('Lucia Mas', '444X', 'Química'), ('Pepe Rey', '555X', 'Historia'), ('Elena Paz', '666X', 'Inglés'),
+('Raul Saez', '777X', 'Dibujo'), ('Sara Oro', '888X', 'Filosofía'), ('Ivan Amo', '999X', 'Biología'), ('Lola Luz', '000X', 'Gimnasia');
+
+-- INSERTAR 8 AULAS
+INSERT INTO aulas (numero, capacidad, edificio) VALUES 
+('101', 30, 'A'), ('102', 30, 'A'), ('103', 25, 'A'), ('201', 35, 'B'), ('202', 35, 'B'), ('Lab1', 15, 'C'), ('Lab2', 15, 'C'), ('Gim', 50, 'D');
+
+-- INSERTAR 12 ASIGNATURAS
+INSERT INTO asignaturas (nombre, id_profesor) VALUES 
+('Álgebra', 1), ('Cálculo', 1), ('Literatura', 2), ('Gramática', 2), ('Mecánica', 3), ('Termodinámica', 4), 
+('Prehistoria', 5), ('Grammar', 6), ('Anatomía', 9), ('Genética', 9), ('Atletismo', 10), ('Dibujo Técnico', 7);
+
+-- INSERTAR 100 ALUMNOS (Generamos 10 rápido, copia y pega para llegar a 100 con diferentes nombres)
+INSERT INTO alumnos (nombre, dni, email) VALUES 
+('Alumno 1', 'DNI1', 'a1@mail.com'), ('Alumno 2', 'DNI2', 'a2@mail.com'), ('Alumno 3', 'DNI3', 'a3@mail.com'),
+('Alumno 4', 'DNI4', 'a4@mail.com'), ('Alumno 5', 'DNI5', 'a5@mail.com'), ('Alumno 6', 'DNI6', 'a6@mail.com'),
+('Alumno 7', 'DNI7', 'a7@mail.com'), ('Alumno 8', 'DNI8', 'a8@mail.com'), ('Alumno 9', 'DNI9', 'a9@mail.com'),
+('Alumno 10', 'DNI10', 'a10@mail.com');
+-- [Sigue pegando hasta el 100 cambiando el numero]
+
